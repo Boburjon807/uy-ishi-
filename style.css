@@ -1,0 +1,171 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f2f2;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #fff;
+    box-shadow: 0 0 10px #ccc;
+}
+
+.cart-btn {
+    background: #00802b;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(120deg, #ff3333, #ff6600);
+    color: white;
+}
+
+.title {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #ccc;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.add-to-cart {
+    background: #00802b;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    color: white;
+    margin-top: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* СНЕГ */
+.snow {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    background-image:
+        url('https://i.imgur.com/o3rYFjq.png'),
+        url('https://i.imgur.com/o3rYFjq.png'),
+        url('https://i.imgur.com/o3rYFjq.png');
+    background-size: 300px 300px;
+    animation: snowfall 10s linear infinite;
+}
+
+@keyframes snowfall {
+    from { background-position: 0 -300px, 200px -300px, -200px -300px; }
+    to { background-position: 0 800px, 200px 700px, -200px 750px; }
+}
+
+/* КОРЗИНА */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 400;
+    backdrop-filter: blur(4px);
+}
+
+.cart-window {
+    background: #fff;
+    width: 380px;
+    padding: 20px;
+    border-radius: 14px;
+    animation: popup .25s ease;
+}
+
+@keyframes popup {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.qty-box {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.qty-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove-btn {
+    background: #ff3333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+.clear-cart, .close-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.clear-cart {
+    background: #333;
+    color: white;
+}
+
+.close-btn {
+    background: #b30000;
+    color: white;
+}
+
+.cart-total-box {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}

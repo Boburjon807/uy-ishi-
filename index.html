@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAFNA – Мебельный магазин</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- СНЕГ -->
+    <div class="snow"></div>
+
+    <!-- HEADER -->
+    <header>
+        <h1>DAFNA 🎄</h1>
+        <div class="cart-btn" onclick="openCart()">🛒 Корзина (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h2>Новогодние скидки до 40%</h2>
+        <p>Обновите дом к праздникам ✨</p>
+    </section>
+
+    <!-- CATALOG -->
+    <h2 class="title">Каталог мебели</h2>
+    <div class="catalog">
+
+        <!-- 12 товаров -->
+        <div class="card">
+            <img src="./диван.png">
+            <h3>Угловой диван «Люкс»</h3>
+            <p>Идеален для новогодних вечеров.</p>
+            <div class="price">87 000 сум</div>
+            <button class="add-to-cart" data-name="Угловой диван «Люкс»" data-price="87000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./кресло.jpg">
+            <h3>Офисное кресло «Ergo»</h3>
+            <p>Удобное для работы.</p>
+            <div class="price">27 000 сум</div>
+            <button class="add-to-cart" data-name="Кресло Ergo" data-price="27000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./Обеденный стол.jpg">
+            <h3>Обеденный стол «Wood»</h3>
+            <p>Для праздничного ужина.</p>
+            <div class="price">56 000 сум</div>
+            <button class="add-to-cart" data-name="Стол Wood" data-price="56000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./Шкаф.jpg">
+            <h3>Шкаф «Space»</h3>
+            <p>Вместительный, стильный.</p>
+            <div class="price">78 000 сум</div>
+            <button class="add-to-cart" data-name="Шкаф Space" data-price="78000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./кровать.png">
+            <h3>Кровать «Comfort»</h3>
+            <p>Мягкая, удобная.</p>
+            <div class="price">65 000 сум</div>
+            <button class="add-to-cart" data-name="Кровать Comfort" data-price="65000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./Шкаф-пенал.jpg">
+            <h3>Шкаф-пенал «Start»</h3>
+            <p>Компактный вариант.</p>
+            <div class="price">32 000 сум</div>
+            <button class="add-to-cart" data-name="Пенал Start" data-price="32000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./Стеллаж.jpg">
+            <h3>Стеллаж «Classic»</h3>
+            <p>Для кабинета.</p>
+            <div class="price">42 000 сум</div>
+            <button class="add-to-cart" data-name="Стеллаж Classic" data-price="42000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./Стул.jpg">
+            <h3>Стул «SoftWood»</h3>
+            <p>Мягкий, деревянные ножки.</p>
+            <div class="price">19 000 сум</div>
+            <button class="add-to-cart" data-name="Стул SoftWood" data-price="19000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./Журнальный стол.jpg">
+            <h3>Журнальный стол «Relax»</h3>
+            <p>Натуральное дерево.</p>
+            <div class="price">26 000 сум</div>
+            <button class="add-to-cart" data-name="Стол Relax" data-price="26000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./Комод.png">
+            <h3>Комод «Nordic»</h3>
+            <p>5 ящиков.</p>
+            <div class="price">59 000 сум</div>
+            <button class="add-to-cart" data-name="Комод Nordic" data-price="59000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./зеркало.png">
+            <h3>Зеркало «Santa»</h3>
+            <p>Новогодняя окантовка.</p>
+            <div class="price">21 000 сум</div>
+            <button class="add-to-cart" data-name="Зеркало Santa" data-price="21000">Добавить в корзину</button>
+        </div>
+
+        <div class="card">
+            <img src="./кресло2.jpg">
+            <h3>Кресло «Snow»</h3>
+            <p>Тёплое и мягкое.</p>
+            <div class="price">48 000 сум</div>
+            <button class="add-to-cart" data-name="Кресло Snow" data-price="48000">Добавить в корзину</button>
+        </div>
+
+    </div>
+
+    <!-- КОРЗИНА -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-window">
+            <h2>Корзина</h2>
+            <div id="cart-items"></div>
+
+            <div class="cart-total-box">
+                Итого: <span id="cart-total">0</span> сум
+            </div>
+
+            <button class="clear-cart" onclick="clearCart()">Очистить корзину</button>
+            <button class="close-btn" onclick="closeCart()">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
